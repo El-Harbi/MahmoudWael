@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>الفلاتي محمود وائل المنوفي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Cairo', sans-serif;
+        overflow: hidden;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+        perspective: 1000px;
+      }
+
+      .container {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+      }
+
+      canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+      }
+
+      .text-container {
+        position: relative;
+        z-index: 10;
+        text-align: center;
+        animation: floatIn 2s ease-out;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3rem;
+      }
+
+      .profile-image {
+        width: 250px;
+        height: 250px;
+        border-radius: 50%;
+        border: 5px solid rgba(255, 255, 255, 0.8);
+        box-shadow: 0 0 40px rgba(255, 215, 0, 0.8), 0 0 80px rgba(255, 255, 255, 0.5);
+        animation: imageFloat 3s ease-in-out infinite, imageGlow 2s ease-in-out infinite;
+        -o-object-fit: cover;
+           object-fit: cover;
+        transform-style: preserve-3d;
+      }
+
+      @keyframes imageFloat {
+        0%, 100% { transform: translateY(0) rotateZ(0deg); }
+        50% { transform: translateY(-20px) rotateZ(5deg); }
+      }
+
+      @keyframes imageGlow {
+        0%, 100% {
+          box-shadow: 0 0 40px rgba(255, 215, 0, 0.8), 0 0 80px rgba(255, 255, 255, 0.5);
+          border-color: rgba(255, 255, 255, 0.8);
+        }
+        50% {
+          box-shadow: 0 0 60px rgba(255, 215, 0, 1), 0 0 120px rgba(255, 255, 255, 0.8);
+          border-color: rgba(255, 215, 0, 1);
+        }
+      }
+
+      h1 {
+        font-size: clamp(3rem, 10vw, 8rem);
+        font-weight: 900;
+        background: linear-gradient(45deg, #fff, #ffd700, #fff, #ff6b6b, #fff);
+        background-size: 400% 400%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+        animation: gradientShift 5s ease infinite, pulse 2s ease-in-out infinite, glow 3s ease-in-out infinite;
+        letter-spacing: 0.1em;
+        filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.8));
+        transform-style: preserve-3d;
+      }
+
+      @keyframes gradientShift {
+        0%, 100% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+      }
+
+      @keyframes pulse {
+        0%, 100% { transform: scale(1) translateZ(0); }
+        50% { transform: scale(1.05) translateZ(50px); }
+      }
+
+      @keyframes glow {
+        0%, 100% { filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.8)) brightness(1); }
+        50% { filter: drop-shadow(0 0 40px rgba(255, 215, 0, 1)) brightness(1.2); }
+      }
+
+      @keyframes floatIn {
+        0% {
+          opacity: 0;
+          transform: translateY(-100px) rotateX(-90deg);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) rotateX(0);
+        }
+      }
+
+      .particles {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        z-index: 5;
+        pointer-events: none;
+      }
+
+      .particle {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: white;
+        border-radius: 50%;
+        animation: particleFloat linear infinite;
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+      }
+
+      @keyframes particleFloat {
+        0% {
+          transform: translateY(100vh) scale(0);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        90% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-100vh) scale(1);
+          opacity: 0;
+        }
+      }
+
+      .rings {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        z-index: 2;
+      }
+
+      .ring {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        animation: ringExpand 4s ease-out infinite;
+      }
+
+      @keyframes ringExpand {
+        0% {
+          width: 0;
+          height: 0;
+          opacity: 1;
+        }
+        100% {
+          width: 150vmax;
+          height: 150vmax;
+          opacity: 0;
+        }
+      }
+
+      .ring:nth-child(2) {
+        animation-delay: 1s;
+      }
+
+      .ring:nth-child(3) {
+        animation-delay: 2s;
+      }
+
+      .ring:nth-child(4) {
+        animation-delay: 3s;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <canvas id="canvas3d"></canvas>
+      <div class="rings">
+        <div class="ring"></div>
+        <div class="ring"></div>
+        <div class="ring"></div>
+        <div class="ring"></div>
+      </div>
+      <div class="particles" id="particles"></div>
+      <div class="text-container">
+        <img src="assets/Mahmoud.png" alt="Mahmoud" class="profile-image" />
+        <h1>الفلاتي محمود وائل المنوفي</h1>
+      </div>
+    </div>
+
+    <script>
+      // Create 3D background effect
+      const canvas = document.getElementById('canvas3d');
+      const ctx = canvas.getContext('2d');
+
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      class Shape3D {
+        constructor() {
+          this.x = Math.random() * canvas.width;
+          this.y = Math.random() * canvas.height;
+          this.z = Math.random() * 1000;
+          this.size = Math.random() * 3 + 1;
+          this.speedZ = Math.random() * 2 + 0.5;
+          this.color = `hsl(${Math.random() * 60 + 200}, 100%, 70%)`;
+        }
+
+        update() {
+          this.z -= this.speedZ;
+          if (this.z <= 0) {
+            this.z = 1000;
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * canvas.height;
+          }
+        }
+
+        draw() {
+          const scale = 1000 / (1000 + this.z);
+          const x = (this.x - canvas.width / 2) * scale + canvas.width / 2;
+          const y = (this.y - canvas.height / 2) * scale + canvas.height / 2;
+          const size = this.size * scale;
+
+          ctx.fillStyle = this.color;
+          ctx.shadowBlur = 15;
+          ctx.shadowColor = this.color;
+          ctx.beginPath();
+          ctx.arc(x, y, size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      const shapes = Array(200).fill().map(() => new Shape3D());
+
+      function animate3D() {
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        shapes.forEach(shape => {
+          shape.update();
+          shape.draw();
+        });
+
+        requestAnimationFrame(animate3D);
+      }
+
+      animate3D();
+
+      // Create floating particles
+      const particlesContainer = document.getElementById('particles');
+      for (let i = 0; i < 50; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        particle.style.animationDelay = Math.random() * 2 + 's';
+        particlesContainer.appendChild(particle);
+      }
+
+      // Mouse movement 3D effect
+      document.addEventListener('mousemove', (e) => {
+        const x = (e.clientX / window.innerWidth - 0.5) * 20;
+        const y = (e.clientY / window.innerHeight - 0.5) * 20;
+        const textContainer = document.querySelector('.text-container');
+        textContainer.style.transform = `rotateY(${x}deg) rotateX(${-y}deg)`;
+      });
+
+      // Resize canvas on window resize
+      window.addEventListener('resize', () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      });
+    </script>
+  </body>
+</html>
